@@ -5,7 +5,7 @@ message encoder/decoder. This library has been written aiming to provide you a
 simple STUN message encoder/decoder.
 
 This documentation describes the C library. If your code is in C++, then
-reference to the [HowToUseCxx C++ documentation].
+reference to the [C++ documentation](https://github.com/guibv/stun-msg/wiki/How-to-use-the-CPP-library).
 
 
 # The C library
