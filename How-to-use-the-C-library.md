@@ -277,45 +277,46 @@ void read_socket(/* ... */) {
 
 It follows below a list of all attributes supported by the library, along it's types and values:
 
-|| *Attribute*               || *Value* || *Type Name*                || *Type*                   || *Reference* ||
-|| MAPPED-ADDRESS            || 0x0001  || `STUN_MAPPED_ADDRESS`      || `stun_attr_sockaddr`     || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| RESPONSE-ADDRESS          || 0x0002  || `STUN_RESPONSE_ADDRESS`    || `stun_attr_sockaddr`     || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| CHANGE-REQUEST            || 0x0003  || `STUN_CHANGE_REQUEST`      || `stun_attr_uint32`       || [http://www.iana.org/go/rfc5780 RFC5780] ||
-|| SOURCE-ADDRESS            || 0x0004  || `STUN_SOURCE_ADDRESS`      || `stun_attr_sockaddr`     || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| CHANGED-ADDRESS           || 0x0005  || `STUN_CHANGED_ADDRESS`     || `stun_attr_sockaddr`     || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| USERNAME                  || 0x0006  || `STUN_USERNAME`            || `stun_attr_varsize`      || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| PASSWORD                  || 0x0007  || `STUN_PASSWORD`            || `stun_attr_varsize`      || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| MESSAGE-INTEGRITY         || 0x0008  || `STUN_MESSAGE_INTEGRITY`   || `stun_attr_msgint`       || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| ERROR-CODE                || 0x0009  || `STUN_ERROR_CODE`          || `stun_attr_errcode`      || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| UNKNOWN-ATTRIBUTES        || 0x000A  || `STUN_UNKNOWN_ATTRIBUTES`  || `stun_attr_unknown`      || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| REFLECTED-FROM            || 0x000B  || `STUN_REFLECTED_FROM`      || `stun_attr_sockaddr`     || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| CHANNEL-NUMBER            || 0x000C  || `STUN_CHANNEL_NUMBER`      || `stun_attr_uint32`       || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| LIFETIME                  || 0x000D  || `STUN_LIFETIME`            || `stun_attr_uint32`       || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| BANDWIDTH                 || 0x0010  || `STUN_BANDWIDTH`           || `stun_attr_uint32`       || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| XOR-PEER-ADDRESS          || 0x0012  || `STUN_XOR_PEER_ADDRESS`    || `stun_attr_xor_sockaddr` || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| DATA                      || 0x0013  || `STUN_DATA`                || `stun_attr_varsize`      || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| REALM                     || 0x0014  || `STUN_REALM`               || `stun_attr_varsize`      || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| NONCE                     || 0x0015  || `STUN_NONCE`               || `stun_attr_varsize`      || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| XOR-RELAYED-ADDRESS       || 0x0016  || `STUN_XOR_RELAYED_ADDRESS` || `stun_attr_xor_sockaddr` || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| REQUESTED-ADDRESS-FAMILY  || 0x0017  || `STUN_REQ_ADDRESS_FAMILY`  || `stun_attr_uint8`        || [http://www.iana.org/go/rfc6156 RFC6156] ||
-|| EVEN-PORT                 || 0x0018  || `STUN_EVEN_PORT`           || `stun_attr_uint8_pad`    || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| REQUESTED-TRANSPORT       || 0x0019  || `STUN_REQUESTED_TRANSPORT` || `stun_attr_uint32`       || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| DONT-FRAGMENT             || 0x001A  || `STUN_DONT_FRAGMENT`       || *empty*                  || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| XOR-MAPPED-ADDRESS        || 0x0020  || `STUN_XOR_MAPPED_ADDRESS`  || `stun_attr_xor_sockaddr` || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| TIMER-VAL                 || 0x0021  || `STUN_TIMER_VAL`           || `stun_attr_uint32`       || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| RESERVATION-TOKEN         || 0x0022  || `STUN_RESERVATION_TOKEN`   || `stun_attr_uint64`       || [http://www.iana.org/go/rfc5766 RFC5766] ||
-|| PRIORITY                  || 0x0024  || `STUN_PRIORITY`            || `stun_attr_uint32`       || [http://www.iana.org/go/rfc5245 RFC5245] ||
-|| USE-CANDIDATE             || 0x0025  || `STUN_USE_CANDIDATE`       || *empty*                  || [http://www.iana.org/go/rfc5245 RFC5245] ||
-|| PADDING                   || 0x0026  || `STUN_PADDING`             || `stun_attr_varsize`      || [http://www.iana.org/go/rfc5780 RFC5780] ||
-|| RESPONSE-PORT             || 0x0027  || `STUN_RESPONSE_PORT`       || `stun_attr_uint16_pad`   || [http://www.iana.org/go/rfc5780 RFC5780] ||
-|| CONNECTION-ID             || 0x002A  || `STUN_CONNECTION_ID`       || `stun_attr_uint32`       || [http://www.iana.org/go/rfc6062 RFC6062] ||
-|| SOFTWARE                  || 0x8022  || `STUN_SOFTWARE`            || `stun_attr_varsize`      || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| ALTERNATE-SERVER          || 0x8023  || `STUN_ALTERNATE_SERVER`    || `stun_attr_sockaddr`     || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| FINGERPRINT               || 0x8028  || `STUN_FINGERPRINT`         || `stun_attr_uint32`       || [http://www.iana.org/go/rfc5389 RFC5389] ||
-|| ICE-CONTROLLED            || 0x8029  || `STUN_ICE_CONTROLLED`      || `stun_attr_uint64`       || [http://www.iana.org/go/rfc5245 RFC5245] ||
-|| ICE-CONTROLLING           || 0x802A  || `STUN_ICE_CONTROLLING`     || `stun_attr_uint64`       || [http://www.iana.org/go/rfc5245 RFC5245] ||
-|| RESPONSE-ORIGIN           || 0x802B  || `STUN_RESPONSE_ORIGIN`     || `stun_attr_sockaddr`     || [http://www.iana.org/go/rfc5780 RFC5780] ||
-|| OTHER-ADDRESS             || 0x802C  || `STUN_OTHER_ADDRESS`       || `stun_attr_sockaddr`     || [http://www.iana.org/go/rfc5780 RFC5780] ||
+| Attribute                | Value  | Type Name                | Type                   | Reference |
+|--------------------------|--------|--------------------------|------------------------|-----------|
+| MAPPED-ADDRESS           | 0x0001 | STUN_MAPPED_ADDRESS      | stun_attr_sockaddr     | RFC5389   |
+| RESPONSE-ADDRESS         | 0x0002 | STUN_RESPONSE_ADDRESS    | stun_attr_sockaddr     | RFC5389   |
+| CHANGE-REQUEST           | 0x0003 | STUN_CHANGE_REQUEST      | stun_attr_uint32       | RFC5780   |
+| SOURCE-ADDRESS           | 0x0004 | STUN_SOURCE_ADDRESS      | stun_attr_sockaddr     | RFC5389   |
+| CHANGED-ADDRESS          | 0x0005 | STUN_CHANGED_ADDRESS     | stun_attr_sockaddr     | RFC5389   |
+| USERNAME                 | 0x0006 | STUN_USERNAME            | stun_attr_varsize      | RFC5389   |
+| PASSWORD                 | 0x0007 | STUN_PASSWORD            | stun_attr_varsize      | RFC5389   |
+| MESSAGE-INTEGRITY        | 0x0008 | STUN_MESSAGE_INTEGRITY   | stun_attr_msgint       | RFC5389   |
+| ERROR-CODE               | 0x0009 | STUN_ERROR_CODE          | stun_attr_errcode      | RFC5389   |
+| UNKNOWN-ATTRIBUTES       | 0x000A | STUN_UNKNOWN_ATTRIBUTES  | stun_attr_unknown      | RFC5389   |
+| REFLECTED-FROM           | 0x000B | STUN_REFLECTED_FROM      | stun_attr_sockaddr     | RFC5389   |
+| CHANNEL-NUMBER           | 0x000C | STUN_CHANNEL_NUMBER      | stun_attr_uint32       | RFC5766   |
+| LIFETIME                 | 0x000D | STUN_LIFETIME            | stun_attr_uint32       | RFC5766   |
+| BANDWIDTH                | 0x0010 | STUN_BANDWIDTH           | stun_attr_uint32       | RFC5766   |
+| XOR-PEER-ADDRESS         | 0x0012 | STUN_XOR_PEER_ADDRESS    | stun_attr_xor_sockaddr | RFC5766   |
+| DATA                     | 0x0013 | STUN_DATA                | stun_attr_varsize      | RFC5766   |
+| REALM                    | 0x0014 | STUN_REALM               | stun_attr_varsize      | RFC5389   |
+| NONCE                    | 0x0015 | STUN_NONCE               | stun_attr_varsize      | RFC5389   |
+| XOR-RELAYED-ADDRESS      | 0x0016 | STUN_XOR_RELAYED_ADDRESS | stun_attr_xor_sockaddr | RFC5766   |
+| REQUESTED-ADDRESS-FAMILY | 0x0017 | STUN_REQ_ADDRESS_FAMILY  | stun_attr_uint8        | RFC6156   |
+| EVEN-PORT                | 0x0018 | STUN_EVEN_PORT           | stun_attr_uint8_pad    | RFC5766   |
+| REQUESTED-TRANSPORT      | 0x0019 | STUN_REQUESTED_TRANSPORT | stun_attr_uint32       | RFC5766   |
+| DONT-FRAGMENT            | 0x001A | STUN_DONT_FRAGMENT       | empty                  | RFC5766   |
+| XOR-MAPPED-ADDRESS       | 0x0020 | STUN_XOR_MAPPED_ADDRESS  | stun_attr_xor_sockaddr | RFC5389   |
+| TIMER-VAL                | 0x0021 | STUN_TIMER_VAL           | stun_attr_uint32       | RFC5766   |
+| RESERVATION-TOKEN        | 0x0022 | STUN_RESERVATION_TOKEN   | stun_attr_uint64       | RFC5766   |
+| PRIORITY                 | 0x0024 | STUN_PRIORITY            | stun_attr_uint32       | RFC5245   |
+| USE-CANDIDATE            | 0x0025 | STUN_USE_CANDIDATE       | empty                  | RFC5245   |
+| PADDING                  | 0x0026 | STUN_PADDING             | stun_attr_varsize      | RFC5780   |
+| RESPONSE-PORT            | 0x0027 | STUN_RESPONSE_PORT       | stun_attr_uint16_pad   | RFC5780   |
+| CONNECTION-ID            | 0x002A | STUN_CONNECTION_ID       | stun_attr_uint32       | RFC6062   |
+| SOFTWARE                 | 0x8022 | STUN_SOFTWARE            | stun_attr_varsize      | RFC5389   |
+| ALTERNATE-SERVER         | 0x8023 | STUN_ALTERNATE_SERVER    | stun_attr_sockaddr     | RFC5389   |
+| FINGERPRINT              | 0x8028 | STUN_FINGERPRINT         | stun_attr_uint32       | RFC5389   |
+| ICE-CONTROLLED           | 0x8029 | STUN_ICE_CONTROLLED      | stun_attr_uint64       | RFC5245   |
+| ICE-CONTROLLING          | 0x802A | STUN_ICE_CONTROLLING     | stun_attr_uint64       | RFC5245   |
+| RESPONSE-ORIGIN          | 0x802B | STUN_RESPONSE_ORIGIN     | stun_attr_sockaddr     | RFC5780   |
+| OTHER-ADDRESS            | 0x802C | STUN_OTHER_ADDRESS       | stun_attr_sockaddr     | RFC5780   |
 
 Remember that XOR-PEER-ADDRESS, XOR-RELAYED-ADDRESS and XOR-MAPPED-ADDRESS
 attributes must use the following functions:
