@@ -31,7 +31,7 @@ The usage is straightforward:
 ```python
 from stunmsg import StunMsg
 
-def send_stun_request(/* ... */):
+def send_stun_request( ... ):
   # Create the STUN message object
   msg = StunMsg(StunMsg.BINDING_REQUEST, tsx_id)
 
