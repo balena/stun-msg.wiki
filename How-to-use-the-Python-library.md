@@ -125,7 +125,7 @@ First receive the STUN message header (20 bytes), then the rest of the message:
 ```python
 from stunmsg import StunMsg
 
-void receive_message(stream_sock ...) {
+def receive_message(stream_sock ...):
 
   # Receive the STUN message header first
   stun_header = sock_stream.recv(20)
@@ -142,5 +142,4 @@ void receive_message(stream_sock ...) {
     msg = StunMsg(buf=stun_header)
 
   # Handle the message ...
-}
 ```
