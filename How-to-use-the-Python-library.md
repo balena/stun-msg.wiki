@@ -75,7 +75,7 @@ from stunmsg import StunMsg
 def receive_message(dgram_sock, ... ):
   
   # Receive STUN messages up to 2k
-  data, addr = dgram_sock.recvfrom(2*1024);
+  data, addr = dgram_sock.recvfrom(2*1024)
 
   # Create the StunMsg object
   msg = StunMsg(buf=data)
