@@ -54,7 +54,7 @@ def send_stun_request( ... ):
   msg.appendattr(StunMsg.ATTR_FINGERPRINT)
 
   # Now, send the message
-  send(msg.data())
+  send(msg.data)
 
 ```
 
