@@ -78,17 +78,17 @@ def receive_message(dgram_sock, ... ):
   data, addr = dgram_sock.recvfrom(2*1024)
 
   # Create the StunMsg object
-  msg = StunMsg(buf=data)
+  msg = StunMsg(data=data)
 
   # Check if this is a valid STUN message
   if not msg.verify():
     raise Exception('Not a STUN packet')
 
   # Read the message type
-  if msg.type() == StunMsg.BINDING_REQUEST:
+  if msg.type == StunMsg.BINDING_REQUEST:
     # do something
     pass
-  elif msg.type() == StunMsg.BINDING_RESPONSE:
+  elif msg.type == StunMsg.BINDING_RESPONSE:
     # do something
     pass
   # ...
