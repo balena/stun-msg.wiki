@@ -66,17 +66,17 @@ int send_stun_request(/* ... */) {
   stun_msg_hdr_init(msg_hdr, STUN_BINDING_REQUEST, tsx_id);  
 
   /* Add a SOFTWARE attribute, which is of type variable-size */
-  stun_attr_varsize_add(msg_hdr, STUN_SOFTWARE, software_name,
+  stun_attr_varsize_add(msg_hdr, STUN_ATTR_SOFTWARE, software_name,
         strlen(software_name), 0);
 
   /* Add a PRIORITY attribute, which is of type 32-bits */
-  stun_attr_uint32_add(msg_hdr, STUN_PRIORITY, 0x6e0001fful);
+  stun_attr_uint32_add(msg_hdr, STUN_ATTR_PRIORITY, 0x6e0001fful);
 
   /* Add a ICE-CONTROLLED attribute, which is of type 64-bits */
-  stun_attr_uint64_add(msg_hdr, STUN_ICE_CONTROLLED, 0x932ff9b151263b36ull);
+  stun_attr_uint64_add(msg_hdr, STUN_ATTR_ICE_CONTROLLED, 0x932ff9b151263b36ull);
 
   /* Add a USERNAME attribute, which is of type variable-size */
-  stun_attr_varsize_add(msg_hdr, STUN_USERNAME, username,
+  stun_attr_varsize_add(msg_hdr, STUN_ATTR_USERNAME, username,
         strlen(username), 0);
 
   /* Appends a MESSAGE-INTEGRITY attribute */
@@ -155,7 +155,7 @@ int send_stun_request(/* ... */) {
   /* Add a SOFTWARE attribute, which is of type variable-size */
   buf_len += STUN_ATTR_VARSIZE_SIZE(strlen(software_name));
   msg_hdr = (stun_msg_hdr *)realloc(buf, buf_len);
-  stun_attr_varsize_add(msg_hdr, STUN_SOFTWARE, software_name,
+  stun_attr_varsize_add(msg_hdr, STUN_ATTR_SOFTWARE, software_name,
         strlen(software_name), 0);
 
   /* ... */
@@ -207,13 +207,13 @@ void parse_incoming_message(uint8_t *packet, size_t packet_len) {
   while ((attr_hdr = stun_msg_next_attr(msg_hdr, attr_hdr)) != NULL) {
     /* First, check the attribute type */
     switch (stun_attr_type(attr_hdr)) {
-      case STUN_SOFTWARE:
+      case STUN_ATTR_SOFTWARE:
         /* ... */
         break;
-      case STUN_USERNAME:
+      case STUN_ATTR_USERNAME:
         /* ... */
         break;
-      case STUN_XOR_MAPPED_ADDRESS:
+      case STUN_ATTR_XOR_MAPPED_ADDRESS:
         /* ... */
         break;
       /* etc... */
@@ -277,46 +277,46 @@ void read_socket(/* ... */) {
 
 It follows below a list of all attributes supported by the library, along it's types and values:
 
-| Attribute                | Value  | Type Name                | Type                   | Reference |
-|--------------------------|--------|--------------------------|------------------------|-----------|
-| MAPPED-ADDRESS           | 0x0001 | STUN_MAPPED_ADDRESS      | stun_attr_sockaddr     | RFC5389   |
-| RESPONSE-ADDRESS         | 0x0002 | STUN_RESPONSE_ADDRESS    | stun_attr_sockaddr     | RFC5389   |
-| CHANGE-REQUEST           | 0x0003 | STUN_CHANGE_REQUEST      | stun_attr_uint32       | RFC5780   |
-| SOURCE-ADDRESS           | 0x0004 | STUN_SOURCE_ADDRESS      | stun_attr_sockaddr     | RFC5389   |
-| CHANGED-ADDRESS          | 0x0005 | STUN_CHANGED_ADDRESS     | stun_attr_sockaddr     | RFC5389   |
-| USERNAME                 | 0x0006 | STUN_USERNAME            | stun_attr_varsize      | RFC5389   |
-| PASSWORD                 | 0x0007 | STUN_PASSWORD            | stun_attr_varsize      | RFC5389   |
-| MESSAGE-INTEGRITY        | 0x0008 | STUN_MESSAGE_INTEGRITY   | stun_attr_msgint       | RFC5389   |
-| ERROR-CODE               | 0x0009 | STUN_ERROR_CODE          | stun_attr_errcode      | RFC5389   |
-| UNKNOWN-ATTRIBUTES       | 0x000A | STUN_UNKNOWN_ATTRIBUTES  | stun_attr_unknown      | RFC5389   |
-| REFLECTED-FROM           | 0x000B | STUN_REFLECTED_FROM      | stun_attr_sockaddr     | RFC5389   |
-| CHANNEL-NUMBER           | 0x000C | STUN_CHANNEL_NUMBER      | stun_attr_uint32       | RFC5766   |
-| LIFETIME                 | 0x000D | STUN_LIFETIME            | stun_attr_uint32       | RFC5766   |
-| BANDWIDTH                | 0x0010 | STUN_BANDWIDTH           | stun_attr_uint32       | RFC5766   |
-| XOR-PEER-ADDRESS         | 0x0012 | STUN_XOR_PEER_ADDRESS    | stun_attr_xor_sockaddr | RFC5766   |
-| DATA                     | 0x0013 | STUN_DATA                | stun_attr_varsize      | RFC5766   |
-| REALM                    | 0x0014 | STUN_REALM               | stun_attr_varsize      | RFC5389   |
-| NONCE                    | 0x0015 | STUN_NONCE               | stun_attr_varsize      | RFC5389   |
-| XOR-RELAYED-ADDRESS      | 0x0016 | STUN_XOR_RELAYED_ADDRESS | stun_attr_xor_sockaddr | RFC5766   |
-| REQUESTED-ADDRESS-FAMILY | 0x0017 | STUN_REQ_ADDRESS_FAMILY  | stun_attr_uint8        | RFC6156   |
-| EVEN-PORT                | 0x0018 | STUN_EVEN_PORT           | stun_attr_uint8_pad    | RFC5766   |
-| REQUESTED-TRANSPORT      | 0x0019 | STUN_REQUESTED_TRANSPORT | stun_attr_uint32       | RFC5766   |
-| DONT-FRAGMENT            | 0x001A | STUN_DONT_FRAGMENT       | empty                  | RFC5766   |
-| XOR-MAPPED-ADDRESS       | 0x0020 | STUN_XOR_MAPPED_ADDRESS  | stun_attr_xor_sockaddr | RFC5389   |
-| TIMER-VAL                | 0x0021 | STUN_TIMER_VAL           | stun_attr_uint32       | RFC5766   |
-| RESERVATION-TOKEN        | 0x0022 | STUN_RESERVATION_TOKEN   | stun_attr_uint64       | RFC5766   |
-| PRIORITY                 | 0x0024 | STUN_PRIORITY            | stun_attr_uint32       | RFC5245   |
-| USE-CANDIDATE            | 0x0025 | STUN_USE_CANDIDATE       | empty                  | RFC5245   |
-| PADDING                  | 0x0026 | STUN_PADDING             | stun_attr_varsize      | RFC5780   |
-| RESPONSE-PORT            | 0x0027 | STUN_RESPONSE_PORT       | stun_attr_uint16_pad   | RFC5780   |
-| CONNECTION-ID            | 0x002A | STUN_CONNECTION_ID       | stun_attr_uint32       | RFC6062   |
-| SOFTWARE                 | 0x8022 | STUN_SOFTWARE            | stun_attr_varsize      | RFC5389   |
-| ALTERNATE-SERVER         | 0x8023 | STUN_ALTERNATE_SERVER    | stun_attr_sockaddr     | RFC5389   |
-| FINGERPRINT              | 0x8028 | STUN_FINGERPRINT         | stun_attr_uint32       | RFC5389   |
-| ICE-CONTROLLED           | 0x8029 | STUN_ICE_CONTROLLED      | stun_attr_uint64       | RFC5245   |
-| ICE-CONTROLLING          | 0x802A | STUN_ICE_CONTROLLING     | stun_attr_uint64       | RFC5245   |
-| RESPONSE-ORIGIN          | 0x802B | STUN_RESPONSE_ORIGIN     | stun_attr_sockaddr     | RFC5780   |
-| OTHER-ADDRESS            | 0x802C | STUN_OTHER_ADDRESS       | stun_attr_sockaddr     | RFC5780   |
+| Attribute                | Value  | Type Name                     | Type                        | Reference |
+|--------------------------|--------|-------------------------------|-----------------------------|-----------|
+| MAPPED-ADDRESS           | 0x0001 | STUN_ATTR_MAPPED_ADDRESS      | STUN_ATTR_attr_sockaddr     | RFC5389   |
+| RESPONSE-ADDRESS         | 0x0002 | STUN_ATTR_RESPONSE_ADDRESS    | STUN_ATTR_attr_sockaddr     | RFC5389   |
+| CHANGE-REQUEST           | 0x0003 | STUN_ATTR_CHANGE_REQUEST      | STUN_ATTR_attr_uint32       | RFC5780   |
+| SOURCE-ADDRESS           | 0x0004 | STUN_ATTR_SOURCE_ADDRESS      | STUN_ATTR_attr_sockaddr     | RFC5389   |
+| CHANGED-ADDRESS          | 0x0005 | STUN_ATTR_CHANGED_ADDRESS     | STUN_ATTR_attr_sockaddr     | RFC5389   |
+| USERNAME                 | 0x0006 | STUN_ATTR_USERNAME            | STUN_ATTR_attr_varsize      | RFC5389   |
+| PASSWORD                 | 0x0007 | STUN_ATTR_PASSWORD            | STUN_ATTR_attr_varsize      | RFC5389   |
+| MESSAGE-INTEGRITY        | 0x0008 | STUN_ATTR_MESSAGE_INTEGRITY   | STUN_ATTR_attr_msgint       | RFC5389   |
+| ERROR-CODE               | 0x0009 | STUN_ATTR_ERROR_CODE          | STUN_ATTR_attr_errcode      | RFC5389   |
+| UNKNOWN-ATTRIBUTES       | 0x000A | STUN_ATTR_UNKNOWN_ATTRIBUTES  | STUN_ATTR_attr_unknown      | RFC5389   |
+| REFLECTED-FROM           | 0x000B | STUN_ATTR_REFLECTED_FROM      | STUN_ATTR_attr_sockaddr     | RFC5389   |
+| CHANNEL-NUMBER           | 0x000C | STUN_ATTR_CHANNEL_NUMBER      | STUN_ATTR_attr_uint32       | RFC5766   |
+| LIFETIME                 | 0x000D | STUN_ATTR_LIFETIME            | STUN_ATTR_attr_uint32       | RFC5766   |
+| BANDWIDTH                | 0x0010 | STUN_ATTR_BANDWIDTH           | STUN_ATTR_attr_uint32       | RFC5766   |
+| XOR-PEER-ADDRESS         | 0x0012 | STUN_ATTR_XOR_PEER_ADDRESS    | STUN_ATTR_attr_xor_sockaddr | RFC5766   |
+| DATA                     | 0x0013 | STUN_ATTR_DATA                | STUN_ATTR_attr_varsize      | RFC5766   |
+| REALM                    | 0x0014 | STUN_ATTR_REALM               | STUN_ATTR_attr_varsize      | RFC5389   |
+| NONCE                    | 0x0015 | STUN_ATTR_NONCE               | STUN_ATTR_attr_varsize      | RFC5389   |
+| XOR-RELAYED-ADDRESS      | 0x0016 | STUN_ATTR_XOR_RELAYED_ADDRESS | STUN_ATTR_attr_xor_sockaddr | RFC5766   |
+| REQUESTED-ADDRESS-FAMILY | 0x0017 | STUN_ATTR_REQ_ADDRESS_FAMILY  | STUN_ATTR_attr_uint8        | RFC6156   |
+| EVEN-PORT                | 0x0018 | STUN_ATTR_EVEN_PORT           | STUN_ATTR_attr_uint8_pad    | RFC5766   |
+| REQUESTED-TRANSPORT      | 0x0019 | STUN_ATTR_REQUESTED_TRANSPORT | STUN_ATTR_attr_uint32       | RFC5766   |
+| DONT-FRAGMENT            | 0x001A | STUN_ATTR_DONT_FRAGMENT       | empty                       | RFC5766   |
+| XOR-MAPPED-ADDRESS       | 0x0020 | STUN_ATTR_XOR_MAPPED_ADDRESS  | STUN_ATTR_attr_xor_sockaddr | RFC5389   |
+| TIMER-VAL                | 0x0021 | STUN_ATTR_TIMER_VAL           | STUN_ATTR_attr_uint32       | RFC5766   |
+| RESERVATION-TOKEN        | 0x0022 | STUN_ATTR_RESERVATION_TOKEN   | STUN_ATTR_attr_uint64       | RFC5766   |
+| PRIORITY                 | 0x0024 | STUN_ATTR_PRIORITY            | STUN_ATTR_attr_uint32       | RFC5245   |
+| USE-CANDIDATE            | 0x0025 | STUN_ATTR_USE_CANDIDATE       | empty                       | RFC5245   |
+| PADDING                  | 0x0026 | STUN_ATTR_PADDING             | STUN_ATTR_attr_varsize      | RFC5780   |
+| RESPONSE-PORT            | 0x0027 | STUN_ATTR_RESPONSE_PORT       | STUN_ATTR_attr_uint16_pad   | RFC5780   |
+| CONNECTION-ID            | 0x002A | STUN_ATTR_CONNECTION_ID       | STUN_ATTR_attr_uint32       | RFC6062   |
+| SOFTWARE                 | 0x8022 | STUN_ATTR_SOFTWARE            | STUN_ATTR_attr_varsize      | RFC5389   |
+| ALTERNATE-SERVER         | 0x8023 | STUN_ATTR_ALTERNATE_SERVER    | STUN_ATTR_attr_sockaddr     | RFC5389   |
+| FINGERPRINT              | 0x8028 | STUN_ATTR_FINGERPRINT         | STUN_ATTR_attr_uint32       | RFC5389   |
+| ICE-CONTROLLED           | 0x8029 | STUN_ATTR_ICE_CONTROLLED      | STUN_ATTR_attr_uint64       | RFC5245   |
+| ICE-CONTROLLING          | 0x802A | STUN_ATTR_ICE_CONTROLLING     | STUN_ATTR_attr_uint64       | RFC5245   |
+| RESPONSE-ORIGIN          | 0x802B | STUN_ATTR_RESPONSE_ORIGIN     | STUN_ATTR_attr_sockaddr     | RFC5780   |
+| OTHER-ADDRESS            | 0x802C | STUN_ATTR_OTHER_ADDRESS       | STUN_ATTR_attr_sockaddr     | RFC5780   |
 
 Remember that XOR-PEER-ADDRESS, XOR-RELAYED-ADDRESS and XOR-MAPPED-ADDRESS
 attributes must use the following functions:
