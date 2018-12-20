@@ -182,7 +182,7 @@ and simply parse it. In this case, you can do the following:
 
 void parse_incoming_message(uint8_t *packet, size_t packet_len) {
   stun_msg_hdr *msg_hdr = (stun_msg_hdr *)packet;
-  stun_attr_hdr *attr_hdr = NULL;
+  const stun_attr_hdr *attr_hdr = NULL;
 
   /* First of all, you will want to check if this is indeed a
    * STUN message. This function will check the first bytes of the
