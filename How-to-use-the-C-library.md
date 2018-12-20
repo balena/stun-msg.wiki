@@ -86,7 +86,7 @@ int send_stun_request(/* ... */) {
   stun_attr_fingerprint_add(msg_hdr);
 
   /* Now, the buffer is set, send the message */
-  //Some STUN/TURN servers won't work if you send more data than needed - use stun_msg_len()
+  //Some STUN/TURN servers won't respond if you send more data than needed - use stun_msg_len()
   //exampleSocket->write(/*address*/, buf, stun_msg_len(msg_hdr));
 
   return status;
